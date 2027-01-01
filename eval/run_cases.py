@@ -33,7 +33,8 @@ CASES = REPO_ROOT / "eval" / "cases.jsonl"
 REQUIRED = ("id", "axis", "question", "expected", "mode", "verify", "source")
 
 # 裸克隆（未 pip install -e .）也要能跑：把仓库根放到 sys.path 最前。
-if str(REPO_ROOT) not in sys.path:
+# Cases resolve files from sys.path[0], even when PYTHONPATH includes the root later.
+if sys.path[:1] != [str(REPO_ROOT)]:
     sys.path.insert(0, str(REPO_ROOT))
 
 
